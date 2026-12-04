@@ -20,9 +20,11 @@ echo "==> Caching configuration..."
 php artisan config:clear
 php artisan config:cache
 
-# Run database migrations
+# Run database migrations and initial seed (idempotent)
 echo "==> Running database migrations..."
 php artisan migrate --force
+echo "==> Seeding initial data if empty..."
+php artisan db:seed --force
 
 # Cache routes and views
 php artisan route:cache
